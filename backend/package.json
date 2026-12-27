@@ -1,0 +1,22 @@
+{
+  "name": "school-attendance-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "env:init": "node scripts/init-env.js",
+    "db:migrate": "node database/migrate.js up",
+    "db:init": "node database/migrate.js up",
+    "db:status": "node database/migrate.js status",
+    "db:seed": "node database/seed/seed.js",
+    "db:check": "node database/integrity.js",
+    "test:load": "node scripts/load-test.mjs",
+    "db:reset": "node database/migrate.js reset",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {"bcryptjs": "^2.4.3", "cors": "^2.8.5", "dotenv": "^16.4.5", "express": "^4.21.2", "helmet": "^8.0.0", "jsonwebtoken": "^9.0.2", "pg": "^8.13.1"},
+  "devDependencies": {"nodemon": "^3.1.7"}
+}
